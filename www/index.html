@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Wayanad Adventure Planner</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#16a34a">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="heroContent">
+
+<h1>🌿 Wayanad Journey</h1>
+
+<p>
+16 July - 19 July
+<br>
+Bike Adventure • Nature • Memories
+</p>
+
+
+<button onclick="scrollToApp()">
+Explore Trip
+</button>
+
+
+</div>
+
+</section>
+
+
+
+
+
+<section id="app">
+
+
+<!-- NAV -->
+
+<div class="glassNav">
+
+<button onclick="setDay(1)">
+Day 1
+</button>
+
+
+<button onclick="setDay(2)">
+Day 2
+</button>
+
+
+<button onclick="setDay(3)">
+Day 3
+</button>
+
+
+<button onclick="openRoute()">
+🗺 Route
+</button>
+
+
+<button onclick="openMemory()">
+📸 Memories
+</button>
+
+
+<button onclick="openGallery()">
+🖼 Gallery
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+<div id="view">
+
+
+<h2>
+Welcome to Wayanad Trip
+</h2>
+
+
+<p>
+Select your journey day
+</p>
+
+
+</div>
+
+
+
+
+
+
+<!-- EXTRA FEATURES -->
+
+<div class="featureGrid">
+
+
+
+<!-- WEATHER -->
+
+<div class="featureCard">
+
+<h2>🌦 Weather</h2>
+
+<p>
+Wayanad
+</p>
+
+<h1>
+24°C
+</h1>
+
+<p>
+🌧 Monsoon
+</p>
+
+</div>
+
+
+
+
+
+<!-- HOTEL -->
+
+
+<div class="featureCard">
+
+<h2>🏨 Stay</h2>
+
+<h3>
+Green Valley Resort
+</h3>
+
+<p>
+⭐ 4.5 Rating
+</p>
+
+<p>
+₹2500/night
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- FUEL -->
+
+
+<div class="featureCard">
+
+
+<h2>⛽ Bike Fuel</h2>
+
+
+<p>
+Mileage
+</p>
+
+
+<input id="mileage"
+placeholder="40 km/l">
+
+
+<button onclick="calculateFuel()">
+Calculate
+</button>
+
+
+<p id="fuelResult"></p>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PACKING -->
+
+
+<div class="featureCard">
+
+
+<h2>🎒 Packing</h2>
+
+
+<label>
+<input type="checkbox">
+Helmet
+</label>
+
+
+<br>
+
+
+<label>
+<input type="checkbox">
+Rain Jacket
+</label>
+
+
+<br>
+
+
+<label>
+<input type="checkbox">
+Power Bank
+</label>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- JOURNAL -->
+
+
+<div class="featureCard">
+
+
+<h2>
+📝 Trip Journal
+</h2>
+
+
+<textarea id="journal"
+placeholder="Write your travel story...">
+</textarea>
+
+
+<button onclick="saveJournal()">
+Save
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ROUTE SHEET -->
+
+
+<div id="overlay"
+onclick="closeRoute()">
+</div>
+
+
+
+
+<div id="sheet">
+
+<div id="map"></div>
+
+
+<div class="drag"></div>
+
+
+<h2>
+🏍 Route Journey
+</h2>
+
+
+
+<div id="routeTimeline">
+
+</div>
+
+
+
+<iframe
+src="https://www.google.com/maps?q=Bangalore%20to%20Wayanad&output=embed">
+
+</iframe>
+
+
+
+<button class="navBtn"
+onclick="startNavigation()">
+
+Start Navigation
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- MEMORY PANEL -->
+
+
+<div id="memoryPanel">
+
+
+<div class="drag"></div>
+
+
+<h2>
+📸 Add Memories
+</h2>
+
+
+<input 
+type="file"
+id="memoryInput"
+accept="image/*,video/*"
+multiple>
+
+
+<br><br>
+
+
+<button onclick="saveMemories()">
+
+Submit Memories
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- GALLERY -->
+
+
+<div id="galleryPanel">
+
+
+<div class="drag"></div>
+
+
+<h2>
+🖼 Trip Gallery
+</h2>
+
+
+<div id="galleryBox">
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- VOICE -->
+
+
+<button class="voiceBtn"
+onclick="voiceAssistant()">
+
+🎤 Ask Assistant
+
+</button>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+
+</html>
